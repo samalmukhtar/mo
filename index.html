@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>محمد أحمد الشنقيطي - المدينة المنورة</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #0a5c36;
+            --secondary-color: #c9a458;
+            --accent-color: #d4af37;
+            --light-color: #f8f9fa;
+            --dark-color: #212529;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark-color);
+            background-color: #f5f7f9;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%23f5f7f9"/><path d="M0 50 L100 50 M50 0 L50 100" stroke="%23e9ecef" stroke-width="0.5"/></svg>');
+            background-attachment: fixed;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary-color), #084a2c);
+            color: white;
+            padding: 20px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100"><path fill="none" stroke="%23c9a458" stroke-width="0.5" d="M0 50 L100 50 M50 0 L50 100"/></svg>');
+            opacity: 0.1;
+        }
+        
+        .header-content {
+            display: flex;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            margin-right: 20px;
+        }
+        
+        .logo i {
+            color: var(--secondary-color);
+            margin-left: 5px;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 25px;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+            padding: 5px 0;
+        }
+        
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--secondary-color);
+            transition: var(--transition);
+        }
+        
+        nav ul li a:hover {
+            color: var(--secondary-color);
+        }
+        
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+        
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                display: none;
+            }
+            
+            nav ul.active {
+                display: flex;
+            }
+            
+            nav ul li {
+                margin: 10px 0;
+            }
+            
+            .menu-toggle {
+                display: block;
+                font-size: 24px;
+                cursor: pointer;
+            }
+        }
+        
+        .hero {
+            background: linear-gradient(rgba(10, 92, 54, 0.9), rgba(8, 74, 44, 0.9)), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%230a5c36" fill-opacity="0.3" d="M0,160L48,176C96,192,192,224,288,208C384,192,480,128,576,122.7C672,117,768,171,864,197.3C960,224,1056,224,1152,202.7C1248,181,1344,139,1392,117.3L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') no-repeat center bottom;
+            background-size: cover;
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100"><path fill="none" stroke="%23c9a458" stroke-width="0.2" d="M0 50 L100 50 M50 0 L50 100"/></svg>');
+            opacity: 0.1;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            padding: 0 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: white;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            color: var(--secondary-color);
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+        }
+        
+        .highlight {
+            color: var(--secondary-color);
+            font-weight: 700;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: var(--secondary-color);
+            color: var(--dark-color);
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            border: 2px solid var(--secondary-color);
+            box-shadow: var(--shadow);
+        }
+        
+        .btn:hover {
+            background: transparent;
+            color: var(--secondary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            display: inline-block;
+        }
+        
+        .section-title h2::after {
+            content: "";
+            display: block;
+            width: 80px;
+            height: 3px;
+            background: var(--secondary-color);
+            margin: 15px auto;
+            border-radius: 3px;
+        }
+        
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+        
+        .profile-img {
+            flex: 0 0 300px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 5px solid white;
+            position: relative;
+        }
+        
+        .profile-img::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(0, 0, 0, 0.1), transparent);
+            z-index: 1;
+        }
+        
+        .profile-img img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: var(--transition);
+        }
+        
+        .profile-img:hover img {
+            transform: scale(1.05);
+        }
+        
+        .profile-content {
+            flex: 1;
+        }
+        
+        .profile-content h3 {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+        
+        .profile-content p {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            color: #555;
+            text-align: justify;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .info-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border-top: 4px solid var(--primary-color);
+        }
+        
+        .info-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .info-card h3 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+        
+        .info-card h3 i {
+            color: var(--secondary-color);
+        }
+        
+        .info-card ul {
+            list-style: none;
+            padding-right: 20px;
+        }
+        
+        .info-card li {
+            padding: 12px 0;
+            border-bottom: 1px dashed #eee;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+        
+        .info-card li:last-child {
+            border-bottom: none;
+        }
+        
+        .info-card li i {
+            color: var(--secondary-color);
+            margin-top: 5px;
+            flex-shrink: 0;
+        }
+        
+        .city-highlight {
+            background: linear-gradient(135deg, #0a5c36, #084a2c);
+            color: white;
+            border-radius: 15px;
+            padding: 50px;
+            text-align: center;
+            margin: 60px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .city-highlight::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100"><path fill="none" stroke="%23c9a458" stroke-width="0.3" d="M0 50 L100 50 M50 0 L50 100"/></svg>');
+            opacity: 0.1;
+        }
+        
+        .city-highlight h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .city-highlight p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            line-height: 1.8;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .city-features {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .feature {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 10px;
+            padding: 20px;
+            min-width: 200px;
+        }
+        
+        .feature i {
+            font-size: 2.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+        }
+        
+        .feature h3 {
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+        
+        .testimonials {
+            background-color: #f8f9fa;
+        }
+        
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .testimonial {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+        
+        .testimonial::before {
+            content: """;
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 5rem;
+            color: var(--secondary-color);
+            opacity: 0.2;
+            font-family: Georgia, serif;
+            line-height: 1;
+        }
+        
+        .testimonial-content {
+            margin-bottom: 20px;
+            font-style: italic;
+            color: #555;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .author-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            overflow: hidden;
+        }
+        
+        .author-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .author-info h4 {
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+        
+        .author-info p {
+            color: #777;
+            font-size: 0.9rem;
+        }
+        
+        .contact {
+            background: linear-gradient(135deg, var(--primary-color), #084a2c);
+            color: white;
+        }
+        
+        .contact .section-title h2 {
+            color: white;
+        }
+        
+        .contact-form {
+            max-width: 700px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: var(--shadow);
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--dark-color);
+            font-weight: 500;
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(10, 92, 54, 0.1);
+        }
+        
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        footer {
+            background: var(--dark-color);
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+        
+        .social-links a:hover {
+            background: var(--secondary-color);
+            transform: translateY(-5px);
+        }
+        
+        .copyright {
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        /* إضافة خريطة المدينة المنورة */
+        .map-container {
+            height: 400px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            margin: 40px 0;
+            position: relative;
+        }
+        
+        .map-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #e9ecef, #dee2e6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        .map-placeholder i {
+            margin-left: 10px;
+            font-size: 2rem;
+        }
+        
+        /* تأثيرات خاصة للمدينة المنورة */
+        .hijaz-decoration {
+            text-align: center;
+            margin: 30px 0;
+            color: var(--secondary-color);
+            font-size: 2.5rem;
+            line-height: 1;
+        }
+        
+        .hijaz-decoration span {
+            display: inline-block;
+            padding: 0 15px;
+        }
+        
+        @media (max-width: 992px) {
+            .profile {
+                flex-direction: column;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero {
+                height: 70vh;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .section {
+                padding: 50px 0;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .city-highlight {
+                padding: 30px 20px;
+            }
+            
+            .city-highlight h2 {
+                font-size: 1.8rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .section-title h2 {
+                font-size: 1.6rem;
+            }
+            
+            .profile-img {
+                flex: 0 0 200px;
+            }
+            
+            .city-features {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- الشريط العلوي -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    محمد أحمد الشنقيطي <i class="fas fa-mosque"></i>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#الرئيسية"><i class="fas fa-home"></i> الرئيسية</a></li>
+                        <li><a href="#السيرة-الذاتية"><i class="fas fa-user"></i> السيرة الذاتية</a></li>
+                        <li><a href="#الخبرات"><i class="fas fa-briefcase"></i> الخبرات</a></li>
+                        <li><a href="#المدينة-المنورة"><i class="fas fa-map-marker-alt"></i> المدينة المنورة</a></li>
+                        <li><a href="#الشهادات"><i class="fas fa-certificate"></i> الشهادات</a></li>
+                        <li><a href="#التواصل"><i class="fas fa-envelope"></i> تواصل معي</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- القسم الرئيسي -->
+    <section class="hero" id="الرئيسية">
+        <div class="container">
+            <div class="hero-content">
+                <h1>محمد أحمد الشنقيطي</h1>
+                <p>أعيش في <span class="highlight">المدينة المنورة</span>، مدينة الرسول صلى الله عليه وسلم، وأعمل في مجال <span class="highlight">التعليم الإسلامي</span> والبحث العلمي</p>
+                <a href="#التواصل" class="btn"><i class="fas fa-paper-plane"></i> تواصل معي</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- القسم الشخصي -->
+    <section class="section" id="السيرة-الذاتية">
+        <div class="container">
+            <div class="section-title">
+                <h2>السيرة الذاتية</h2>
+            </div>
+            
+            <div class="profile">
+                <div class="profile-img">
+                    <!-- هنا يمكن وضع صورة حقيقية -->
+                    <div style="background: linear-gradient(45deg, #0a5c36, #c9a458); height: 400px; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.2rem; text-align: center; padding: 20px;">
+                        صورة شخصية<br>محمد أحمد الشنقيطي
+                    </div>
+                </div>
+                <div class="profile-content">
+                    <h3>محمد أحمد الشنقيطي</h3>
+                    <p>أنا محمد أحمد الشنقيطي، من مواليد المدينة المنورة، أعيش وأعمل في هذه المدينة المباركة التي تربطني بها صلة روحية عميقة. تخرجت من جامعة طيبة بالمدينة المنورة، وحصلت على درجة الماجستير في الحديث النبوي الشريف، وأعمل حاليًا كمحاضر في كلية الشريعة والدراسات الإسلامية.</p>
+                    <p>أنا من أبناء منطقة الشنقيط في المدنية المنورة، التي تشتهر بتاريخها العريق في طلب العلم والتحصيل، وأفتخر بأنني جزء من هذه السلسلة المباركة من العلماء والطلاب.</p>
+                    <p>أهتم بدراسة السنة النبوية وعلوم الحديث، ولدي اهتمام خاص بسيرة النبي صلى الله عليه وسلم وسيرة الصحابة رضوان الله عليهم، خصوصًا تلك المرتبطة بتاريخ المدينة المنورة.</p>
+                </div>
+            </div>
+            
+            <div class="info-grid">
+                <div class="info-card">
+                    <h3><i class="fas fa-info-circle"></i> المعلومات الشخصية</h3>
+                    <ul>
+                        <li><i class="fas fa-user"></i> <strong>الاسم الكامل:</strong> محمد أحمد الشنقيطي</li>
+                        <li><i class="fas fa-map-marker-alt"></i> <strong>الموقع:</strong> المدينة المنورة، المملكة العربية السعودية</li>
+                        <li><i class="fas fa-birthday-cake"></i> <strong>تاريخ الميلاد:</strong> 15 ربيع الأول 1405 هـ</li>
+                        <li><i class="fas fa-mosque"></i> <strong>المنطقة:</strong> حي الشنقيط، المدينة المنورة</li>
+                        <li><i class="fas fa-graduation-cap"></i> <strong>التحصيل العلمي:</strong> ماجستير في الحديث النبوي</li>
+                    </ul>
+                </div>
+                
+                <div class="info-card">
+                    <h3><i class="fas fa-briefcase"></i> الخبرات العملية</h3>
+                    <ul>
+                        <li><i class="fas fa-dot-circle"></i> <strong>محاضر في كلية الشريعة والدراسات الإسلامية</strong> (2015 - الحاضر)<br>تدريس مقررات الحديث النبوي وعلومه</li>
+                        <li><i class="fas fa-dot-circle"></i> <strong>باحث في مركز المدينة للدراسات والبحوث الإسلامية</strong> (2012 - 2015)<br>العمل على مشروع تصنيف أحاديث المدينة المنورة</li>
+                        <li><i class="fas fa-dot-circle"></i> <strong>مشرف على حلقات تحفيظ القرآن الكريم</strong> (2008 - 2012)<br>في مسجد قباء وجامع القبلتين</li>
+                        <li><i class="fas fa-dot-circle"></i> <strong>مدرس في مدارس المدينة التعليمية</strong> (2005 - 2008)<br>تدريس مادة التربية الإسلامية</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم المدينة المنورة -->
+    <section class="section" id="المدينة-المنورة">
+        <div class="container">
+            <div class="section-title">
+                <h2>المدينة المنورة</h2>
+            </div>
+            
+            <div class="city-highlight">
+                <h2>المدينة المنورة: مسقط رأسي وموطني</h2>
+                <p>المدينة المنورة هي المدينة التي هاجر إليها رسول الله صلى الله عليه وسلم، وعُرفت سابقًا باسم "يثرب"، وسميت بالمدينة المنورة لأنها كانت موطني منذ ولادتي، ومكان دراستي وعملي، وحيث تربت روحي على أرضها المباركة.</p>
+                <div class="city-features">
+                    <div class="feature">
+                        <i class="fas fa-mosque"></i>
+                        <h3>المسجد النبوي</h3>
+                        <p>روحي تزداد إيمانًا كلما زرت المسجد النبوي</p>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-book"></i>
+                        <h3>العلم</h3>
+                        <p>حاضنة العلم منذ عهد الرسول صلى الله عليه وسلم</p>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-heart"></i>
+                        <h3>المحبة</h3>
+                        <p>أرض تربت عليها قلوب أهل الإيمان</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="hijaz-decoration">
+                <span>· ۞ ·</span>
+            </div>
+            
+            <p style="text-align: justify; max-width: 800px; margin: 0 auto 40px; line-height: 1.8; color: #555;">
+                أعيش في حي الشنقيط بمدينة الرسول صلى الله عليه وسلم، المدينة التي تربينا فيها على حب النبي الكريم وصحابته الكرام. أشعر بارتياح روحي عندما أزور المسجد النبوي كل يوم، وأقضي بعض الوقت في رحابه المباركة. المدينة المنورة ليست مجرد مكان جغرافي بالنسبة لي، بل هي روح ووجدان، وموطن للعلم والإيمان منذ عهد النبي صلى الله عليه وسلم وحتى يومنا هذا.
+            </p>
+            
+            <div class="map-container">
+                <div class="map-placeholder">
+                    <i class="fas fa-map-marked-alt"></i> خريطة توضح موقع المدينة المنورة
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الخبرات -->
+    <section class="section testiomonials" id="الخبرات">
+        <div class="container">
+            <div class="section-title">
+                <h2>الشهادات والتقديرات</h2>
+            </div>
+            
+            <div class="testimonial-grid">
+                <div class="testimonial">
+                    <div class="testimonial-content">
+                        "الشيخ محمد الشنقيطي من أبرز الباحثين في مجال الحديث النبوي في المدينة المنورة، يتمتع بسعة اطلاع ودقة في الاستنباط، وله إسهامات قيمة في دراسة أحاديث المدينة المنورة."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-img">
+                            <div style="background: #0a5c36; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: white;">
+                                د
+                            </div>
+                        </div>
+                        <div class="author-info">
+                            <h4>د. عبد الله السرحاني</h4>
+                            <p>عميد كلية الشريعة بجامعة طيبة</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial">
+                    <div class="testimonial-content">
+                        "لقد كان للشيخ محمد الشنقيطي دور بارز في مشروع تصنيف أحاديث المدينة المنورة، حيث قدم بحوثًا دقيقة وتحليلات عميقة ساعدت في إثراء المعرفة حول السنة النبوية في المدينة."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-img">
+                            <div style="background: #c9a458; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: #0a5c36;">
+                                د
+                            </div>
+                        </div>
+                        <div class="author-info">
+                            <h4>د. خالد الجفري</h4>
+                            <p>مدير مركز المدينة للدراسات والبحوث الإسلامية</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial">
+                    <div class="testimonial-content">
+                        "محمد الشنقيطي ليس فقط باحثًا متميزًا، بل هو أيضًا أستاذ متمكن يتمتع بقدرة فائقة على إيصال المعلومة لطلابه، مما يجعل محاضراته محببة لدى جميع من يحضرها."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-img">
+                            <div style="background: #0a5c36; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: white;">
+                                أ
+                            </div>
+                        </div>
+                        <div class="author-info">
+                            <h4>أ. محمد السلمي</h4>
+                            <p>زميل وأستاذ بكلية الشريعة</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم التواصل -->
+    <section class="section contact" id="التواصل">
+        <div class="container">
+            <div class="section-title">
+                <h2>تواصل معي</h2>
+            </div>
+            
+            <div class="contact-form">
+                <div class="form-group">
+                    <label for="name">الاسم الكامل</label>
+                    <input type="text" id="name" placeholder="أدخل اسمك الكامل">
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">البريد الإلكتروني</label>
+                    <input type="email" id="email" placeholder="أدخل بريدك الإلكتروني">
+                </div>
+                
+                <div class="form-group">
+                    <label for="subject">الموضوع</label>
+                    <input type="text" id="subject" placeholder="ما هو موضوع الرسالة؟">
+                </div>
+                
+                <div class="form-group">
+                    <label for="message">الرسالة</label>
+                    <textarea id="message" placeholder="اكتب رسالتك هنا..."></textarea>
+                </div>
+                
+                <button type="submit" class="btn" style="width: 100%; background: var(--primary-color); color: white;">
+                    <i class="fas fa-paper-plane"></i> إرسال الرسالة
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- التذييل -->
+    <footer>
+        <div class="container">
+            <div class="social-links">
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-whatsapp"></i></a>
+            </div>
+            <p class="copyright">
+                &copy; 2023 محمد أحمد الشنقيطي - كل الحقوق محفوظة<br>
+                الموقع الإلكتروني الرسمي - المدينة المنورة، المملكة العربية السعودية
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // تفعيل القائمة المتجاوبة
+        document.addEventListener('DOMContentLoaded', function() {
+            const menuToggle = document.createElement('div');
+            menuToggle.className = 'menu-toggle';
+            menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
+            document.querySelector('.header-content').appendChild(menuToggle);
+            
+            menuToggle.addEventListener('click', function() {
+                document.querySelector('nav ul').classList.toggle('active');
+            });
+            
+            // تفعيل التنقل السلس
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                    
+                    // إغلاق القائمة المتجاوبة إذا كانت مفتوحة
+                    document.querySelector('nav ul').classList.remove('active');
+                });
+            });
+            
+            // تأثير عند التمرير
+            window.addEventListener('scroll', function() {
+                const header = document.querySelector('header');
+                if (window.scrollY > 100) {
+                    header.style.boxShadow = '0 5px 20px rgba(0, 0, 0, 0.1)';
+                    header.style.background = 'linear-gradient(135deg, #084a2c, #063822)';
+                } else {
+                    header.style.boxShadow = 'none';
+                    header.style.background = 'linear-gradient(135deg, var(--primary-color), #084a2c)';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
